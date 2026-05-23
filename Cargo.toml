@@ -1,0 +1,33 @@
+[package]
+name = "evm-shield"
+version = "0.1.0"
+edition = "2021"
+description = "AI-powered EVM smart contract security scanner. Because your Solidity code is definitely secure."
+authors = ["zaikofufu"]
+license = "MIT"
+repository = "https://github.com/zaikofufu/evm-shield"
+keywords = ["blockchain", "security", "solidity", "evm", "smart-contract"]
+categories = ["command-line-utilities", "development-tools"]
+
+[dependencies]
+clap = { version = "4", features = ["derive"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+tokio = { version = "1", features = ["full"] }
+reqwest = { version = "0.12", features = ["json"] }
+anyhow = "1"
+colored = "2"
+indicatif = "0.17"
+walkdir = "2"
+toml = "0.8"
+solang-parser = "0.3"
+regex = "1"
+chrono = { version = "0.4", features = ["serde"] }
+handlebars = "5"
+tracing = "0.1"
+tracing-subscriber = "0.3"
+
+[profile.release]
+opt-level = 3
+lto = true
+strip = true
